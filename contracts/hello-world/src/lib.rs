@@ -94,7 +94,6 @@ impl LuminaContract {
     }
 
     pub fn offset_debt(env: Env, user: Address, yield_amount: i128) {
-        user.require_auth();
 
         let debt_key = DataKey::Debt(user.clone());
         let mut current_debt: i128 = env.storage().persistent().get(&debt_key).unwrap_or(0);
